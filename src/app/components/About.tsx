@@ -25,16 +25,16 @@ export function About() {
   ];
 
   return (
-    <section id="about" className="bg-white py-20">
+    <section id="about" className="bg-white py-20 scroll-mt-20">
       <div className="max-w-[1200px] mx-auto px-8">
         {/* About Header */}
         <div className="text-center mb-16">
-          <h2 className="text-4xl font-semibold text-[#0B1F3A] mb-4">
+          <h2 className="text-4xl font-extrabold text-[#0D1B2A] mb-4">
             About INFORTECHMATICS HUB
           </h2>
-          <p className="text-lg text-gray-600 max-w-3xl mx-auto leading-relaxed">
+          <p className="text-lg text-[#4A5568] max-w-3xl mx-auto leading-relaxed">
             INFORTECHMATICS HUB is a research-driven technology company specializing in 
-            cybersecurity, artificial intelligence, and advanced digital systems. Founded on 
+            cybersecurity, artificial intelligence, stochastic modeling, and advanced digital systems. Founded on 
             the principles of innovation and security, we develop platforms and solutions that 
             protect digital identities, enhance privacy, and empower organizations to thrive in 
             an increasingly connected world.
@@ -42,17 +42,17 @@ export function About() {
         </div>
 
         {/* Company Story */}
-        <div className="bg-gradient-to-br from-[#F8FAFC] to-[#EEF2FF] border border-gray-200 rounded-xl p-8 mb-12">
-          <h3 className="text-2xl font-semibold text-[#0B1F3A] mb-4">
+        <div className="bg-gradient-to-br from-[#F8FAFC] to-[#F1F5F9] border border-gray-200 rounded-xl p-8 mb-12 shadow-sm">
+          <h3 className="text-2xl font-bold text-[#0D1B2A] mb-4">
             Our Story
           </h3>
-          <p className="text-gray-600 leading-relaxed mb-4">
+          <p className="text-[#4A5568] leading-relaxed mb-4">
             Founded by a team of cybersecurity researchers, data scientists, and software engineers, 
             INFORTECHMATICS HUB emerged from the growing need for comprehensive, user-friendly 
             cybersecurity solutions that go beyond traditional approaches. Our multidisciplinary 
             expertise spans mathematical modelling, AI systems, and secure application development.
           </p>
-          <p className="text-gray-600 leading-relaxed">
+          <p className="text-[#4A5568] leading-relaxed">
             Today, we serve organizations and individuals worldwide with our suite of platforms 
             including CyberSafe, Footprint Manager, and CyberAware, while continuing to push the 
             boundaries of what's possible in digital security and intelligence.
@@ -61,7 +61,7 @@ export function About() {
 
         {/* Core Values */}
         <div>
-          <h3 className="text-2xl font-semibold text-[#0B1F3A] text-center mb-8">
+          <h3 className="text-2xl font-bold text-[#0D1B2A] text-center mb-8">
             Our Core Values
           </h3>
           <div className="grid md:grid-cols-4 gap-6">
@@ -70,15 +70,15 @@ export function About() {
               return (
                 <div
                   key={index}
-                  className="bg-white border border-gray-200 rounded-xl p-6 text-center hover:shadow-md transition-shadow"
+                  className="bg-white border border-gray-200 rounded-xl p-6 text-center hover:shadow-lg transition-all duration-200"
                 >
-                  <div className="w-12 h-12 bg-[#4F46E5]/10 rounded-lg flex items-center justify-center mx-auto mb-4">
-                    <Icon className="w-6 h-6 text-[#4F46E5]" />
+                  <div className="w-12 h-12 bg-[#0B5D34]/10 rounded-lg flex items-center justify-center mx-auto mb-4">
+                    <Icon className="w-6 h-6 text-[#0B5D34]" />
                   </div>
-                  <h4 className="text-lg font-semibold text-[#0B1F3A] mb-2">
+                  <h4 className="text-lg font-bold text-[#0D1B2A] mb-2">
                     {value.title}
                   </h4>
-                  <p className="text-sm text-gray-600 leading-relaxed">
+                  <p className="text-sm text-[#4A5568] leading-relaxed">
                     {value.description}
                   </p>
                 </div>

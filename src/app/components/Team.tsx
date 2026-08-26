@@ -49,13 +49,13 @@ export function Team() {
   ];
 
   return (
-    <section id="team" className="bg-[#F8FAFC] py-20">
+    <section id="team" className="bg-[#F8FAFC] py-20 scroll-mt-20">
       <div className="max-w-[1200px] mx-auto px-8">
-        <h2 className="text-4xl font-bold text-[#0B1F3A] text-center mb-4">
-          Our Team
+        <h2 className="text-4xl font-extrabold text-[#0D1B2A] text-center mb-4">
+          Leadership & Technical Team
         </h2>
-        <p className="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
-          Meet the experts behind Infortechmatics Hub, dedicated to innovation and digital security.
+        <p className="text-center text-[#4A5568] mb-12 max-w-2xl mx-auto">
+          Meet the multidisciplinary engineers and researchers driving software development, security, and modeling at INFORTECHMATICS HUB.
         </p>
 
         {/* First Row: 3 members */}
@@ -89,13 +89,13 @@ function TeamCard({ member }: { member: any }) {
         />
       </div>
       <div className="p-6 flex flex-col flex-grow">
-        <h3 className="text-xl font-bold text-[#0B1F3A] mb-1">
+        <h3 className="text-xl font-bold text-[#0D1B2A] mb-1">
           {member.name}
         </h3>
-        <p className="text-sm text-[#4F46E5] mb-4 font-semibold uppercase tracking-wider">
+        <p className="text-sm text-[#0B5D34] mb-4 font-bold uppercase tracking-wider">
           {member.role}
         </p>
-        <p className="text-sm text-gray-600 leading-relaxed mb-6 flex-grow">
+        <p className="text-sm text-[#4A5568] leading-relaxed mb-6 flex-grow">
           {member.bio}
         </p>
         
@@ -106,7 +106,7 @@ function TeamCard({ member }: { member: any }) {
               href={member.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-10 h-10 bg-gray-50 rounded-full flex items-center justify-center hover:bg-[#4F46E5] hover:text-white transition-all duration-300 text-gray-500 cursor-pointer shadow-sm"
+              className="w-10 h-10 bg-gray-50 rounded-full flex items-center justify-center hover:bg-[#0B5D34] hover:text-white transition-all duration-300 text-gray-500 cursor-pointer shadow-sm"
               title={`View ${member.name}'s LinkedIn`}
             >
               <Linkedin className="w-4 h-4" />
@@ -116,7 +116,7 @@ function TeamCard({ member }: { member: any }) {
           {/* Functional Email Link */}
           <a
             href={`mailto:${member.email}?subject=Inquiry to Infortechmatics Hub`}
-            className="w-10 h-10 bg-gray-50 rounded-full flex items-center justify-center hover:bg-[#4F46E5] hover:text-white transition-all duration-300 text-gray-500 cursor-pointer shadow-sm"
+            className="w-10 h-10 bg-gray-50 rounded-full flex items-center justify-center hover:bg-[#0B5D34] hover:text-white transition-all duration-300 text-gray-500 cursor-pointer shadow-sm"
             title={`Email ${member.name}`}
           >
             <Mail className="w-4 h-4" />
@@ -128,7 +128,7 @@ function TeamCard({ member }: { member: any }) {
               href={member.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-10 h-10 bg-gray-50 rounded-full flex items-center justify-center hover:bg-[#4F46E5] hover:text-white transition-all duration-300 text-gray-500 cursor-pointer shadow-sm"
+              className="w-10 h-10 bg-gray-50 rounded-full flex items-center justify-center hover:bg-[#0B5D34] hover:text-white transition-all duration-300 text-gray-500 cursor-pointer shadow-sm"
               title={`View ${member.name}'s GitHub`}
             >
               <Github className="w-4 h-4" />

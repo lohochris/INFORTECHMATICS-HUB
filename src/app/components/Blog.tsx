@@ -7,7 +7,7 @@ export function Blog() {
       description: 'Exploring how zero trust principles are reshaping corporate security strategies and protecting against modern threat landscapes.',
       category: 'Cybersecurity',
       date: 'March 28, 2026',
-      color: '#4F46E5',
+      color: '#0B5D34',
       readTime: '5 min read',
     },
     {
@@ -15,7 +15,7 @@ export function Blog() {
       description: 'How artificial intelligence and machine learning are revolutionizing threat detection and incident response capabilities.',
       category: 'AI & Automation',
       date: 'March 20, 2026',
-      color: '#14B8A6',
+      color: '#12834B',
       readTime: '7 min read',
     },
     {
@@ -23,7 +23,7 @@ export function Blog() {
       description: 'A comprehensive guide to managing online presence and protecting personal data in an increasingly connected digital ecosystem.',
       category: 'Privacy',
       date: 'March 15, 2026',
-      color: '#8B5CF6',
+      color: '#C0392B',
       readTime: '6 min read',
     },
   ];
@@ -32,9 +32,9 @@ export function Blog() {
     <section className="bg-[#F8FAFC] py-20">
       <div className="max-w-[1200px] mx-auto px-8">
         <div className="flex items-center justify-center gap-3 mb-12">
-          <Newspaper className="w-8 h-8 text-[#4F46E5]" />
-          <h2 className="text-4xl font-semibold text-[#0B1F3A]">
-            Insights & Articles
+          <Newspaper className="w-8 h-8 text-[#0B5D34]" />
+          <h2 className="text-4xl font-extrabold text-[#0D1B2A]">
+            Insights & Technical Articles
           </h2>
         </div>
 
@@ -51,7 +51,7 @@ export function Blog() {
               <div className="p-6 flex-1 flex flex-col">
                 <div className="flex items-center justify-between mb-3">
                   <span
-                    className="inline-block px-3 py-1 text-xs font-medium rounded-full"
+                    className="inline-block px-3 py-1 text-xs font-semibold rounded-full"
                     style={{
                       backgroundColor: `${article.color}15`,
                       color: article.color,
@@ -62,22 +62,22 @@ export function Blog() {
                   <span className="text-xs text-gray-500">{article.readTime}</span>
                 </div>
                 
-                <h3 className="text-xl font-semibold text-[#0B1F3A] mb-3 leading-tight">
+                <h3 className="text-xl font-bold text-[#0D1B2A] mb-3 leading-tight">
                   {article.title}
                 </h3>
                 
-                <p className="text-sm text-gray-600 leading-relaxed mb-4 flex-1">
+                <p className="text-sm text-[#4A5568] leading-relaxed mb-4 flex-1">
                   {article.description}
                 </p>
                 
                 <div className="flex items-center justify-between pt-4 border-t border-gray-100">
                   <span className="text-xs text-gray-500">{article.date}</span>
                   <a
-                    href="#"
-                    className="text-sm text-[#4F46E5] hover:text-[#4338CA] transition-colors flex items-center gap-1"
+                    href="#contact"
+                    className="text-sm text-[#0B5D34] hover:text-[#074224] font-semibold transition-colors flex items-center gap-1"
                   >
                     Read More
-                    <ArrowRight className="w-3 h-3" />
+                    <ArrowRight className="w-3.5 h-3.5" />
                   </a>
                 </div>
               </div>
