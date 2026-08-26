@@ -1,6 +1,6 @@
 import { useParams, Link } from 'react-router';
 import { ABOUT_MEGA_MENU_DATA } from '../components/navigation/AboutMegaMenu';
-import { OfficeLocations } from '../components/OfficeLocations';
+import { OfficeLocations } from '../components/sections/OfficeLocations';
 import {
   ShieldCheck,
   ArrowRight,

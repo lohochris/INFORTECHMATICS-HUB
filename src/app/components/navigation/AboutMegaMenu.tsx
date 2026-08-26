@@ -100,7 +100,7 @@ export function AboutMegaMenu({ isOpen, onClose }: AboutMegaMenuProps) {
     <div
       aria-label="About Corporate Mega Menu"
       role="region"
-      className="absolute top-full left-0 w-full bg-white shadow-2xl border-t border-b border-gray-200 z-50 max-h-[80vh] overflow-y-auto custom-scrollbar overscroll-contain transition-all duration-200 animate-in fade-in slide-in-from-top-2"
+      className="absolute top-full left-0 w-full bg-white shadow-2xl border-t border-b border-gray-200 z-50 transition-all duration-200 animate-in fade-in slide-in-from-top-2"
     >
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-6 relative">
         {/* Close Button (✕) */}
@@ -113,7 +113,7 @@ export function AboutMegaMenu({ isOpen, onClose }: AboutMegaMenuProps) {
         </button>
 
         {/* Scrollable Main Content Grid Box */}
-        <div className="pr-1 sm:pr-2">
+        <div className="max-h-[75vh] overflow-y-auto overflow-x-hidden custom-scrollbar overscroll-contain pr-1 sm:pr-2">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 pr-4 sm:pr-6">
             {/* Featured Corporate Left Banner */}
             <div className="lg:col-span-3 bg-gradient-to-br from-[#0D1B2A] to-[#152a42] text-white p-5 rounded-xl flex flex-col justify-between border border-gray-800 shadow-md">

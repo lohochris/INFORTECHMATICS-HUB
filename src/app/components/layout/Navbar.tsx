@@ -1,11 +1,11 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router';
 import { Menu, X, ArrowRight, ChevronDown, ChevronUp, ShieldCheck } from 'lucide-react';
-import { BrandLogo } from './BrandLogo';
-import { AboutMegaMenu, ABOUT_MEGA_MENU_DATA } from './navigation/AboutMegaMenu';
-import { ServicesMegaMenu, SERVICES_MEGA_MENU_DATA } from './navigation/ServicesMegaMenu';
-import { TechnologiesMegaMenu, TECHNOLOGIES_MEGA_MENU_DATA } from './navigation/TechnologiesMegaMenu';
-import { PlatformsArchitectureMegaMenu, PLATFORMS_ARCHITECTURE_DATA } from './navigation/PlatformsArchitectureMegaMenu';
+import { BrandLogo } from '../common/BrandLogo';
+import { AboutMegaMenu, ABOUT_MEGA_MENU_DATA } from '../navigation/AboutMegaMenu';
+import { ServicesMegaMenu, SERVICES_MEGA_MENU_DATA } from '../navigation/ServicesMegaMenu';
+import { TechnologiesMegaMenu, TECHNOLOGIES_MEGA_MENU_DATA } from '../navigation/TechnologiesMegaMenu';
+import { PlatformsArchitectureMegaMenu, PLATFORMS_ARCHITECTURE_DATA } from '../navigation/PlatformsArchitectureMegaMenu';
 
 export function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);

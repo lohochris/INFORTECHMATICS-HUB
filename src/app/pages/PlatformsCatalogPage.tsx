@@ -1,5 +1,5 @@
-import { Products } from '../components/Products';
-import { Ecosystem } from '../components/Ecosystem';
+import { Products } from '../components/sections/Products';
+import { Ecosystem } from '../components/sections/Ecosystem';
 import { Link } from 'react-router';
 import { ChevronRight, ArrowRight, Layers, ShieldCheck, Globe, Cpu } from 'lucide-react';
 

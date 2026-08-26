@@ -1,5 +1,5 @@
 import { Mail, MapPin, Linkedin, Twitter, Github, FileText } from 'lucide-react';
-import { BrandLogo } from './BrandLogo';
+import { BrandLogo } from '../common/BrandLogo';
 
 export function Footer() {
   const scrollToSection = (sectionId: string) => {
