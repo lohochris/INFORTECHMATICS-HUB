@@ -12,15 +12,15 @@ describe('Navbar Component', () => {
     );
   };
 
-  it('renders enterprise desktop navigation links, Services, Technologies, Platforms & Architecture, About triggers, and CTA button', () => {
+  it('renders enterprise desktop navigation links: Services, Technologies, Platforms & Architecture, About, Blog, and primary Contact Us CTA button', () => {
     renderNavbar();
     expect(screen.getByText('Services')).toBeInTheDocument();
     expect(screen.getByText('Technologies')).toBeInTheDocument();
     expect(screen.getByText('Platforms & Architecture')).toBeInTheDocument();
     expect(screen.getByText('About')).toBeInTheDocument();
-    expect(screen.getByText('Contact Us')).toBeInTheDocument();
+    expect(screen.getByText('Blog')).toBeInTheDocument();
 
-    const ctaButtons = screen.getAllByText('Book Feasibility Audit');
+    const ctaButtons = screen.getAllByText('Contact Us');
     expect(ctaButtons.length).toBeGreaterThan(0);
   });
 
@@ -54,7 +54,7 @@ describe('Navbar Component', () => {
     fireEvent.click(menuButton);
     expect(screen.getByLabelText('Close menu')).toBeInTheDocument();
 
-    const mobilePlatformsButton = screen.getByText('8 Live Systems');
+    const mobilePlatformsButton = screen.getByText('PLATFORMS & ARCHITECTURE');
     fireEvent.click(mobilePlatformsButton);
 
     expect(screen.getByText('Footprint Manager ↗')).toBeInTheDocument();

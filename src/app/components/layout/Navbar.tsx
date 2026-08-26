@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router';
-import { Menu, X, ArrowRight, ChevronDown, ChevronUp, ShieldCheck } from 'lucide-react';
+import { Menu, X, ArrowRight, ChevronDown, ChevronUp, Phone, Mail } from 'lucide-react';
 import { BrandLogo } from '../common/BrandLogo';
 import { AboutMegaMenu, ABOUT_MEGA_MENU_DATA } from '../navigation/AboutMegaMenu';
 import { ServicesMegaMenu, SERVICES_MEGA_MENU_DATA } from '../navigation/ServicesMegaMenu';
@@ -33,7 +33,7 @@ export function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Close mega menus on route change
+  // Close mega menus and mobile drawer on route change
   useEffect(() => {
     setActiveMegaMenu(null);
     setIsMobileMenuOpen(false);
@@ -76,30 +76,16 @@ export function Navbar() {
     navigate('/contact');
   };
 
-  const handleAuditContact = (e?: React.MouseEvent) => {
-    if (e) e.preventDefault();
-    setIsMobileMenuOpen(false);
-    setActiveMegaMenu(null);
-
-    navigate('/contact?mode=audit');
-    setTimeout(() => {
-      const el = document.getElementById('contact');
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    }, 50);
-  };
-
   return (
     <nav
       className={`sticky top-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'bg-white/95 backdrop-blur-md shadow-sm border-b border-gray-200/80 py-3'
-          : 'bg-white border-b border-gray-200 py-4'
+          ? 'bg-white/95 backdrop-blur-md shadow-sm border-b border-gray-200/80 py-2.5 sm:py-3'
+          : 'bg-white border-b border-gray-200 py-3 sm:py-4'
       }`}
     >
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-12">
+      <div className="max-w-[1240px] mx-auto px-3 sm:px-6 lg:px-8 w-full">
+        <div className="flex items-center justify-between h-12 gap-2 min-w-0">
           {/* Logo Brand Component */}
           <Link
             to="/"
@@ -110,13 +96,29 @@ export function Navbar() {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }
             }}
-            className="cursor-pointer"
+            className="cursor-pointer shrink min-w-0"
           >
             <BrandLogo size="md" variant="light" />
           </Link>
 
           {/* Desktop Navigation Links (>= 768px) */}
-          <div className="hidden md:flex items-center gap-6">
+          <div className="hidden md:flex items-center gap-5 lg:gap-6 shrink-0">
+            {/* Direct "Home" Link */}
+            <Link
+              to="/"
+              onClick={() => {
+                setActiveMegaMenu(null);
+                if (location.pathname === '/') {
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+              }}
+              className={`text-sm font-semibold transition-colors cursor-pointer py-2 ${
+                location.pathname === '/' ? 'text-[#0B5D34]' : 'text-[#0D1B2A] hover:text-[#0B5D34]'
+              }`}
+            >
+              Home
+            </Link>
+
             {/* "Services" Mega-Menu Trigger */}
             <div
               className="relative"
@@ -171,7 +173,7 @@ export function Navbar() {
               </button>
             </div>
 
-            {/* "Platforms & Architecture" Unified Mega-Menu Trigger */}
+            {/* "Platforms & Architecture" Mega-Menu Trigger */}
             <div
               className="relative"
               onMouseEnter={() => handleMouseEnter('platforms')}
@@ -228,33 +230,40 @@ export function Navbar() {
               </button>
             </div>
 
-            {/* "Contact Us" Link */}
-            <button
-              onClick={handleGeneralContact}
-              className={`text-sm font-semibold transition-colors cursor-pointer ${
-                location.pathname === '/contact' && !location.search.includes('mode=audit')
+            {/* Direct "Blog" Link */}
+            <Link
+              to="/about/insights"
+              className={`text-sm font-semibold transition-colors cursor-pointer py-2 ${
+                location.pathname === '/about/insights' || location.pathname === '/about/news'
                   ? 'text-[#0B5D34]'
                   : 'text-[#0D1B2A] hover:text-[#0B5D34]'
               }`}
             >
-              Contact Us
-            </button>
+              Blog
+            </Link>
 
-            {/* High-converting primary CTA */}
+            {/* Single Primary Contact Us CTA Button */}
             <button
-              onClick={handleAuditContact}
-              className="px-5 py-2.5 bg-[#0B5D34] hover:bg-[#074224] text-white text-sm font-bold rounded-lg transition-all duration-200 cursor-pointer shadow-md hover:shadow-lg flex items-center gap-2 group"
+              onClick={handleGeneralContact}
+              className="px-4 py-2 bg-[#0B5D34] hover:bg-[#074224] text-white text-sm font-medium rounded-lg transition-all duration-200 cursor-pointer shadow-sm hover:shadow-md flex items-center gap-1.5 group border border-emerald-700/20 shrink-0"
             >
-              <span>Book Feasibility Audit</span>
+              <span>Contact Us</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
             </button>
           </div>
 
-          {/* Mobile Hamburger Toggle Button (< 768px) */}
-          <div className="md:hidden flex items-center gap-2">
+          {/* Mobile Right Controls (< 768px) */}
+          <div className="md:hidden flex items-center gap-2 shrink-0">
+            <button
+              onClick={handleGeneralContact}
+              className="hidden xs:inline-flex text-xs px-2.5 py-1.5 bg-[#0B5D34] hover:bg-[#074224] text-white font-medium rounded-md transition-all duration-200 cursor-pointer shadow-xs whitespace-nowrap shrink-0"
+            >
+              <span>Contact Us</span>
+            </button>
+
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="p-2 rounded-lg text-[#0D1B2A] hover:bg-gray-100 focus:outline-none transition-colors cursor-pointer"
+              className="p-1.5 rounded-lg text-[#0D1B2A] hover:bg-gray-100 focus:outline-none transition-colors cursor-pointer shrink-0"
               aria-label={isMobileMenuOpen ? 'Close menu' : 'Open navigation menu'}
               aria-expanded={isMobileMenuOpen}
             >
@@ -293,129 +302,181 @@ export function Navbar() {
         />
       </div>
 
-      {/* Mobile Drawer Navigation Menu */}
+      {/* Mobile Drawer Backdrop Overlay */}
       {isMobileMenuOpen && (
-        <div className="md:hidden bg-white border-b border-gray-200 shadow-xl max-h-[80vh] overflow-y-auto custom-scrollbar overscroll-contain animate-in slide-in-from-top duration-200">
-          <div className="px-4 pt-3 pb-6 space-y-2">
-            {/* Mobile Accordion for "Services" */}
-            <div className="border border-gray-100 rounded-xl overflow-hidden bg-gray-50/50">
-              <button
-                onClick={() => setIsMobileServicesExpanded(!isMobileServicesExpanded)}
-                className="w-full px-4 py-3 text-base font-semibold text-[#0D1B2A] hover:text-[#0B5D34] flex items-center justify-between cursor-pointer"
-              >
-                <span className="flex items-center gap-2">
-                  <span>Services</span>
-                  <span className="text-xs font-mono text-[#0B5D34] bg-emerald-100 px-2 py-0.5 rounded-full font-bold">
-                    6 Pillars
-                  </span>
-                </span>
-                {isMobileServicesExpanded ? (
-                  <ChevronUp className="w-5 h-5 text-[#0B5D34]" />
-                ) : (
-                  <ChevronDown className="w-5 h-5 text-gray-500" />
-                )}
-              </button>
+        <div
+          className="fixed inset-0 bg-black/50 backdrop-blur-xs z-40 md:hidden animate-in fade-in duration-200"
+          onClick={() => setIsMobileMenuOpen(false)}
+        />
+      )}
 
-              {isMobileServicesExpanded && (
-                <div className="px-4 pb-4 pt-1 bg-white space-y-4 border-t border-gray-100">
-                  {SERVICES_MEGA_MENU_DATA.map((pillar) => (
-                    <div key={pillar.title} className="space-y-1">
-                      <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0B5D34] pt-1">
-                        {pillar.icon}
-                        <span>{pillar.title}</span>
-                      </div>
-                      <div className="pl-3 border-l-2 border-emerald-200 space-y-1">
-                        {pillar.items.map((item) => (
-                          <Link
-                            key={item.href}
-                            to={item.href}
-                            onClick={() => setIsMobileMenuOpen(false)}
-                            className="block text-xs font-medium text-[#0D1B2A] hover:text-[#0B5D34] py-1 transition-colors"
-                          >
-                            {item.title}
-                          </Link>
-                        ))}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
+      {/* Mobile Drawer Navigation Container (Dedicated Top Bar & Right Side Panel) */}
+      {isMobileMenuOpen && (
+        <div className="fixed inset-y-0 right-0 w-full max-w-sm bg-white z-50 shadow-2xl flex flex-col justify-between overflow-hidden md:hidden animate-in slide-in-from-right duration-200">
+          {/* Dedicated Drawer Top Bar Header */}
+          <div className="flex items-center justify-between px-4 sm:px-5 py-4 border-b border-gray-200 bg-white shrink-0">
+            <Link
+              to="/"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="cursor-pointer shrink min-w-0"
+            >
+              <BrandLogo size="md" variant="light" />
+            </Link>
+            <button
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="p-1.5 rounded-lg text-gray-700 hover:text-[#C0392B] hover:bg-gray-100 transition-colors cursor-pointer shrink-0 ml-2"
+              aria-label="Close navigation menu"
+            >
+              <X className="w-6 h-6" />
+            </button>
+          </div>
 
-            {/* Mobile Accordion for "Technologies" */}
-            <div className="border border-gray-100 rounded-xl overflow-hidden bg-gray-50/50">
-              <button
-                onClick={() => setIsMobileTechExpanded(!isMobileTechExpanded)}
-                className="w-full px-4 py-3 text-base font-semibold text-[#0D1B2A] hover:text-[#0B5D34] flex items-center justify-between cursor-pointer"
-              >
-                <span className="flex items-center gap-2">
-                  <span>Technologies</span>
-                  <span className="text-xs font-mono text-[#0B5D34] bg-emerald-100 px-2 py-0.5 rounded-full font-bold">
-                    4 Categories
-                  </span>
-                </span>
-                {isMobileTechExpanded ? (
-                  <ChevronUp className="w-5 h-5 text-[#0B5D34]" />
-                ) : (
-                  <ChevronDown className="w-5 h-5 text-gray-500" />
-                )}
-              </button>
+          {/* Scrollable Drawer Body Content */}
+          <div className="flex-1 overflow-y-auto p-6 space-y-6 custom-scrollbar">
+            {/* Vertical List Navigation Layout */}
+            <div className="divide-y divide-gray-100">
+              {/* HOME Flat Link */}
+              <div className="py-2.5">
+                <Link
+                  to="/"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className={`block font-bold tracking-wider text-xs uppercase py-1 ${
+                    location.pathname === '/' ? 'text-[#0B5D34]' : 'text-[#0D1B2A] hover:text-[#0B5D34]'
+                  }`}
+                >
+                  HOME
+                </Link>
+              </div>
 
-              {isMobileTechExpanded && (
-                <div className="px-4 pb-4 pt-1 bg-white space-y-4 border-t border-gray-100">
-                  {TECHNOLOGIES_MEGA_MENU_DATA.map((cat) => (
-                    <div key={cat.title} className="space-y-1">
-                      <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0B5D34] pt-1">
-                        {cat.icon}
-                        <span>{cat.title}</span>
-                      </div>
-                      <div className="pl-3 border-l-2 border-emerald-200 space-y-1">
+              {/* ABOUT Accordion */}
+              <div className="py-2.5">
+                <button
+                  onClick={() => setIsMobileAboutExpanded(!isMobileAboutExpanded)}
+                  className="w-full flex items-center justify-between py-1 text-left font-bold tracking-wider text-xs uppercase text-[#0D1B2A] hover:text-[#0B5D34] cursor-pointer"
+                >
+                  <span>ABOUT</span>
+                  {isMobileAboutExpanded ? (
+                    <ChevronUp className="w-4 h-4 text-[#0B5D34]" />
+                  ) : (
+                    <ChevronDown className="w-4 h-4 text-gray-400" />
+                  )}
+                </button>
+                {isMobileAboutExpanded && (
+                  <div className="mt-2 pl-3 space-y-3 border-l-2 border-emerald-500/20 py-1">
+                    {ABOUT_MEGA_MENU_DATA.map((cat) => (
+                      <div key={cat.title} className="space-y-1">
+                        <span className="text-[11px] font-bold text-[#0B5D34] uppercase block pt-1">
+                          {cat.title}
+                        </span>
                         {cat.items.map((item) => (
                           <Link
                             key={item.href}
                             to={item.href}
                             onClick={() => setIsMobileMenuOpen(false)}
-                            className="block text-xs font-medium text-[#0D1B2A] hover:text-[#0B5D34] py-1 transition-colors"
+                            className="block text-xs text-gray-600 hover:text-[#0B5D34] py-1 font-medium"
                           >
                             {item.title}
                           </Link>
                         ))}
                       </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            {/* Mobile Accordion for "Platforms & Architecture" */}
-            <div className="border border-gray-100 rounded-xl overflow-hidden bg-gray-50/50">
-              <button
-                onClick={() => setIsMobilePlatformsExpanded(!isMobilePlatformsExpanded)}
-                className="w-full px-4 py-3 text-base font-semibold text-[#0D1B2A] hover:text-[#0B5D34] flex items-center justify-between cursor-pointer"
-              >
-                <span className="flex items-center gap-2">
-                  <span>Platforms &amp; Architecture</span>
-                  <span className="text-xs font-mono text-[#0B5D34] bg-emerald-100 px-2 py-0.5 rounded-full font-bold">
-                    8 Live Systems
-                  </span>
-                </span>
-                {isMobilePlatformsExpanded ? (
-                  <ChevronUp className="w-5 h-5 text-[#0B5D34]" />
-                ) : (
-                  <ChevronDown className="w-5 h-5 text-gray-500" />
+                    ))}
+                  </div>
                 )}
-              </button>
+              </div>
 
-              {isMobilePlatformsExpanded && (
-                <div className="px-4 pb-4 pt-1 bg-white space-y-4 border-t border-gray-100">
-                  {PLATFORMS_ARCHITECTURE_DATA.map((sec) => (
-                    <div key={sec.title} className="space-y-1">
-                      <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0B5D34] pt-1">
-                        {sec.icon}
-                        <span>{sec.title}</span>
+              {/* SERVICES Accordion */}
+              <div className="py-2.5">
+                <button
+                  onClick={() => setIsMobileServicesExpanded(!isMobileServicesExpanded)}
+                  className="w-full flex items-center justify-between py-1 text-left font-bold tracking-wider text-xs uppercase text-[#0D1B2A] hover:text-[#0B5D34] cursor-pointer"
+                >
+                  <span>SERVICES</span>
+                  {isMobileServicesExpanded ? (
+                    <ChevronUp className="w-4 h-4 text-[#0B5D34]" />
+                  ) : (
+                    <ChevronDown className="w-4 h-4 text-gray-400" />
+                  )}
+                </button>
+                {isMobileServicesExpanded && (
+                  <div className="mt-2 pl-3 space-y-3 border-l-2 border-emerald-500/20 py-1">
+                    {SERVICES_MEGA_MENU_DATA.map((pillar) => (
+                      <div key={pillar.title} className="space-y-1">
+                        <span className="text-[11px] font-bold text-[#0B5D34] uppercase block pt-1">
+                          {pillar.title}
+                        </span>
+                        {pillar.items.map((item) => (
+                          <Link
+                            key={item.href}
+                            to={item.href}
+                            onClick={() => setIsMobileMenuOpen(false)}
+                            className="block text-xs text-gray-600 hover:text-[#0B5D34] py-1 font-medium"
+                          >
+                            {item.title}
+                          </Link>
+                        ))}
                       </div>
-                      <div className="pl-3 border-l-2 border-emerald-200 space-y-1">
-                        {sec.items.map((item, idx) => (
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {/* TECHNOLOGIES Accordion */}
+              <div className="py-2.5">
+                <button
+                  onClick={() => setIsMobileTechExpanded(!isMobileTechExpanded)}
+                  className="w-full flex items-center justify-between py-1 text-left font-bold tracking-wider text-xs uppercase text-[#0D1B2A] hover:text-[#0B5D34] cursor-pointer"
+                >
+                  <span>TECHNOLOGIES</span>
+                  {isMobileTechExpanded ? (
+                    <ChevronUp className="w-4 h-4 text-[#0B5D34]" />
+                  ) : (
+                    <ChevronDown className="w-4 h-4 text-gray-400" />
+                  )}
+                </button>
+                {isMobileTechExpanded && (
+                  <div className="mt-2 pl-3 space-y-3 border-l-2 border-emerald-500/20 py-1">
+                    {TECHNOLOGIES_MEGA_MENU_DATA.map((cat) => (
+                      <div key={cat.title} className="space-y-1">
+                        <span className="text-[11px] font-bold text-[#0B5D34] uppercase block pt-1">
+                          {cat.title}
+                        </span>
+                        {cat.items.map((item) => (
+                          <Link
+                            key={item.href}
+                            to={item.href}
+                            onClick={() => setIsMobileMenuOpen(false)}
+                            className="block text-xs text-gray-600 hover:text-[#0B5D34] py-1 font-medium"
+                          >
+                            {item.title}
+                          </Link>
+                        ))}
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {/* PLATFORMS & ARCHITECTURE Accordion */}
+              <div className="py-2.5">
+                <button
+                  onClick={() => setIsMobilePlatformsExpanded(!isMobilePlatformsExpanded)}
+                  className="w-full flex items-center justify-between py-1 text-left font-bold tracking-wider text-xs uppercase text-[#0D1B2A] hover:text-[#0B5D34] cursor-pointer"
+                >
+                  <span>PLATFORMS &amp; ARCHITECTURE</span>
+                  {isMobilePlatformsExpanded ? (
+                    <ChevronUp className="w-4 h-4 text-[#0B5D34]" />
+                  ) : (
+                    <ChevronDown className="w-4 h-4 text-gray-400" />
+                  )}
+                </button>
+                {isMobilePlatformsExpanded && (
+                  <div className="mt-2 pl-3 space-y-3 border-l-2 border-emerald-500/20 py-1">
+                    {PLATFORMS_ARCHITECTURE_DATA.map((sec) => (
+                      <div key={sec.title} className="space-y-1">
+                        <span className="text-[11px] font-bold text-[#0B5D34] uppercase block pt-1">
+                          {sec.title}
+                        </span>
+                        {sec.items.map((item, idx) =>
                           item.isExternal ? (
                             <a
                               key={idx}
@@ -423,7 +484,7 @@ export function Navbar() {
                               target="_blank"
                               rel="noopener noreferrer"
                               onClick={() => setIsMobileMenuOpen(false)}
-                              className="block text-xs font-medium text-[#0D1B2A] hover:text-[#0B5D34] py-1 transition-colors"
+                              className="block text-xs text-gray-600 hover:text-[#0B5D34] py-1 font-medium"
                             >
                               {item.title} ↗
                             </a>
@@ -432,100 +493,80 @@ export function Navbar() {
                               key={idx}
                               to={item.href}
                               onClick={() => setIsMobileMenuOpen(false)}
-                              className="block text-xs font-medium text-[#0D1B2A] hover:text-[#0B5D34] py-1 transition-colors"
+                              className="block text-xs text-gray-600 hover:text-[#0B5D34] py-1 font-medium"
                             >
                               {item.title}
                             </Link>
                           )
-                        ))}
+                        )}
                       </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            {/* Mobile Accordion for "About" */}
-            <div className="border border-gray-100 rounded-xl overflow-hidden bg-gray-50/50">
-              <button
-                onClick={() => setIsMobileAboutExpanded(!isMobileAboutExpanded)}
-                className="w-full px-4 py-3 text-base font-semibold text-[#0D1B2A] hover:text-[#0B5D34] flex items-center justify-between cursor-pointer"
-              >
-                <span className="flex items-center gap-2">
-                  <span>About</span>
-                  <span className="text-xs font-mono text-[#0B5D34] bg-emerald-100 px-2 py-0.5 rounded-full font-bold">
-                    CAMA BN: 8545618
-                  </span>
-                </span>
-                {isMobileAboutExpanded ? (
-                  <ChevronUp className="w-5 h-5 text-[#0B5D34]" />
-                ) : (
-                  <ChevronDown className="w-5 h-5 text-gray-500" />
-                )}
-              </button>
-
-              {isMobileAboutExpanded && (
-                <div className="px-4 pb-4 pt-1 bg-white space-y-4 border-t border-gray-100">
-                  <div className="bg-[#0D1B2A] text-white p-3.5 rounded-lg text-xs">
-                    <div className="flex items-center gap-1.5 text-emerald-400 font-bold mb-1">
-                      <ShieldCheck className="w-3.5 h-3.5" />
-                      <span>INFORTECHMATICS HUB</span>
-                    </div>
-                    <p className="text-[11px] text-gray-300 mb-2">
-                      Registered CAMA Enterprise (BN: 8545618)
-                    </p>
-                    <Link
-                      to="/about/cac-certification"
-                      onClick={() => setIsMobileMenuOpen(false)}
-                      className="inline-flex items-center gap-1 text-[11px] font-bold text-white bg-[#0B5D34] px-2.5 py-1 rounded"
-                    >
-                      <span>Explore CAC Credentials</span>
-                      <ArrowRight className="w-3 h-3" />
-                    </Link>
+                    ))}
                   </div>
+                )}
+              </div>
 
-                  {ABOUT_MEGA_MENU_DATA.map((cat) => (
-                    <div key={cat.title} className="space-y-1">
-                      <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0B5D34] pt-1">
-                        {cat.icon}
-                        <span>{cat.title}</span>
-                      </div>
-                      <div className="pl-3 border-l-2 border-emerald-200 space-y-1">
-                        {cat.items.map((item) => (
-                          <Link
-                            key={item.href}
-                            to={item.href}
-                            onClick={() => setIsMobileMenuOpen(false)}
-                            className="block text-xs font-medium text-[#0D1B2A] hover:text-[#0B5D34] py-1 transition-colors"
-                          >
-                            {item.title}
-                          </Link>
-                        ))}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
+              {/* BLOG Direct Flat Link */}
+              <div className="py-2.5">
+                <Link
+                  to="/about/insights"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="block font-bold tracking-wider text-xs uppercase text-[#0D1B2A] hover:text-[#0B5D34] py-1"
+                >
+                  BLOG
+                </Link>
+              </div>
             </div>
+          </div>
 
-            {/* Mobile "Contact Us" */}
+          {/* Drawer Bottom Section */}
+          <div className="p-6 border-t border-gray-200 space-y-4 bg-gray-50/50 shrink-0">
+            {/* Full-Width Centered Primary Contact Us CTA Button */}
             <button
               onClick={handleGeneralContact}
-              className="w-full text-left px-4 py-3 text-base font-semibold text-[#0D1B2A] hover:text-[#0B5D34] hover:bg-gray-50 rounded-lg transition-colors flex items-center justify-between cursor-pointer"
+              className="w-full py-3 bg-[#0B5D34] hover:bg-[#074224] text-white text-sm font-medium rounded-lg transition-all shadow-sm flex items-center justify-center gap-2 cursor-pointer"
             >
               <span>Contact Us</span>
-              <span className="text-xs text-gray-400">#</span>
+              <ArrowRight className="w-4 h-4" />
             </button>
 
-            {/* Mobile "Book Feasibility Audit" */}
-            <div className="pt-2">
-              <button
-                onClick={handleAuditContact}
-                className="w-full px-5 py-3.5 bg-[#0B5D34] hover:bg-[#074224] text-white text-base font-bold rounded-lg transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <span>Book Feasibility Audit</span>
-                <ArrowRight className="w-5 h-5" />
-              </button>
+            {/* Contact Info & Secondary Utility Links */}
+            <div className="space-y-3 text-xs text-gray-600">
+              <div className="flex flex-col gap-2 pt-2 border-t border-gray-200">
+                <a
+                  href="https://wa.me/2349035868202"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-1.5 hover:text-[#0B5D34] transition-colors"
+                >
+                  <Phone className="w-3.5 h-3.5 text-[#0B5D34] shrink-0" />
+                  <span className="truncate">+234 903 586 8202 (Phone / WhatsApp)</span>
+                </a>
+                <a
+                  href="mailto:contact@infortechmatics.com"
+                  className="flex items-center gap-1.5 hover:text-[#0B5D34] transition-colors"
+                >
+                  <Mail className="w-3.5 h-3.5 text-[#0B5D34] shrink-0" />
+                  <span className="truncate">contact@infortechmatics.com</span>
+                </a>
+              </div>
+
+              <div className="flex items-center justify-center gap-4 text-[11px] font-semibold text-gray-500 pt-1">
+                <Link
+                  to="/about/team"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="hover:text-[#0B5D34] transition-colors"
+                >
+                  Careers
+                </Link>
+                <span>•</span>
+                <Link
+                  to="/about/insights"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="hover:text-[#0B5D34] transition-colors"
+                >
+                  News &amp; Media
+                </Link>
+              </div>
             </div>
           </div>
         </div>

@@ -17,34 +17,37 @@ export function BrandLogo({
   showWordmark = true,
   className = '',
 }: BrandLogoProps) {
-  // Dimensions and responsive typography based on size prop
+  // Responsive dimensions and typography based on size prop
   const config = {
     sm: {
       svgSize: 32,
+      svgClass: 'w-7 h-7 sm:w-8 sm:h-8',
       strokeWidthOuter: 3.5,
       strokeWidthInner: 2.5,
       monogramWidth: 5,
-      wordmarkClass: 'text-sm font-extrabold tracking-tight',
-      submarkClass: 'text-[8px] tracking-widest font-semibold',
-      gapClass: 'gap-2',
+      wordmarkClass: 'text-xs sm:text-sm font-extrabold tracking-tight',
+      submarkClass: 'hidden xs:block text-[8px] tracking-widest font-semibold',
+      gapClass: 'gap-1.5 sm:gap-2',
     },
     md: {
       svgSize: 42,
+      svgClass: 'w-8 h-8 sm:w-10 sm:h-10 md:w-[42px] md:h-[42px]',
       strokeWidthOuter: 4,
       strokeWidthInner: 3,
       monogramWidth: 6,
-      wordmarkClass: 'text-base sm:text-lg font-extrabold tracking-tight',
-      submarkClass: 'text-[9px] tracking-widest font-semibold',
-      gapClass: 'gap-2.5',
+      wordmarkClass: 'text-xs sm:text-base md:text-lg font-extrabold tracking-tight',
+      submarkClass: 'hidden sm:block text-[8px] sm:text-[9px] tracking-widest font-semibold',
+      gapClass: 'gap-2 sm:gap-2.5',
     },
     lg: {
       svgSize: 54,
+      svgClass: 'w-10 h-10 sm:w-12 sm:h-12 md:w-[54px] md:h-[54px]',
       strokeWidthOuter: 4.5,
       strokeWidthInner: 3.5,
       monogramWidth: 7,
-      wordmarkClass: 'text-xl sm:text-2xl font-extrabold tracking-tight',
-      submarkClass: 'text-[10px] tracking-widest font-semibold',
-      gapClass: 'gap-3',
+      wordmarkClass: 'text-sm sm:text-xl md:text-2xl font-extrabold tracking-tight',
+      submarkClass: 'hidden sm:block text-[9px] sm:text-[10px] tracking-widest font-semibold',
+      gapClass: 'gap-2.5 sm:gap-3',
     },
   };
 
@@ -52,7 +55,7 @@ export function BrandLogo({
   const isDark = variant === 'dark';
 
   return (
-    <div className={`flex items-center ${current.gapClass} ${className} group cursor-pointer`}>
+    <div className={`flex items-center ${current.gapClass} ${className} group cursor-pointer shrink min-w-0`}>
       {/* SVG Dual-Ring Emblem */}
       <svg
         width={current.svgSize}
@@ -60,7 +63,7 @@ export function BrandLogo({
         viewBox="0 0 100 100"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="flex-shrink-0 transition-transform duration-300 group-hover:scale-105"
+        className={`${current.svgClass} shrink-0 transition-transform duration-300 group-hover:scale-105`}
         aria-label="INFORTECHMATICS HUB Logo"
       >
         {/* Outer Ring - Primary Green (#0B5D34) */}
@@ -124,12 +127,12 @@ export function BrandLogo({
 
       {/* Corporate Wordmark */}
       {showWordmark && (
-        <div className="flex flex-col leading-none select-none">
-          <div className={`flex items-center gap-1 ${current.wordmarkClass}`}>
-            <span className={isDark ? 'text-white' : 'text-[#0B5D34]'}>
+        <div className="flex flex-col leading-none select-none min-w-0 truncate">
+          <div className={`flex items-center gap-1 ${current.wordmarkClass} truncate`}>
+            <span className={`${isDark ? 'text-white' : 'text-[#0B5D34]'} truncate`}>
               INFORTECHMATICS
             </span>
-            <span className="text-[#C0392B]">HUB</span>
+            <span className="text-[#C0392B] shrink-0">HUB</span>
           </div>
           <span
             className={`uppercase mt-0.5 ${current.submarkClass} ${
