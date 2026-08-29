@@ -1,6 +1,9 @@
 import { useParams, Link } from 'react-router';
 import { SERVICES_MEGA_MENU_DATA } from '../components/navigation/ServicesMegaMenu';
-import { ChevronRight, CheckCircle2, ArrowRight, Code, ShieldCheck, Cpu, Layers } from 'lucide-react';
+import { CheckCircle2, ArrowRight, Code, ShieldCheck, Cpu, Layers } from 'lucide-react';
+import { BreadcrumbNav } from '../components/common/BreadcrumbNav';
+import { PageHeroCard } from '../components/common/PageHeroCard';
+import { SectionHeaderCard } from '../components/common/SectionHeaderCard';
 
 export function ServiceSubPage() {
   const { slug = 'software-development' } = useParams<{ slug: string }>();
@@ -36,100 +39,59 @@ export function ServiceSubPage() {
     <div className="min-h-screen bg-gray-50/50 flex flex-col justify-between">
       <main className="flex-1 max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
         {/* Dynamic Breadcrumb Navigation */}
-        <nav aria-label="Breadcrumb" className="mb-6">
-          <ol className="flex items-center gap-2 text-xs font-semibold text-gray-500">
-            <li>
-              <Link to="/" className="hover:text-[#0B5D34] transition-colors">
-                Home
-              </Link>
-            </li>
-            <li>
-              <ChevronRight className="w-3.5 h-3.5 text-gray-400" />
-            </li>
-            <li>
-              <span className="text-gray-600">Services</span>
-            </li>
-            <li>
-              <ChevronRight className="w-3.5 h-3.5 text-gray-400" />
-            </li>
-            <li>
-              <span className="text-[#0B5D34] font-bold">{matchedPillar.title}</span>
-            </li>
-            <li>
-              <ChevronRight className="w-3.5 h-3.5 text-gray-400" />
-            </li>
-            <li className="text-[#0D1B2A] font-bold truncate max-w-[200px] sm:max-w-none">
-              {matchedItem.title}
-            </li>
-          </ol>
-        </nav>
+        <BreadcrumbNav
+          items={[
+            { label: 'Services' },
+            { label: matchedPillar.title },
+            { label: matchedItem.title },
+          ]}
+        />
 
         {/* Corporate Service Hero Banner */}
-        <div className="bg-white border border-gray-200 rounded-2xl p-6 sm:p-10 shadow-sm mb-8 relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/5 rounded-full blur-3xl -z-10 pointer-events-none" />
-
-          <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
-            <span className="inline-flex items-center gap-2 px-3 py-1 bg-emerald-50 text-[#0B5D34] text-xs font-bold rounded-full border border-emerald-200">
-              <Cpu className="w-3.5 h-3.5" />
-              <span>{matchedPillar.title} Capability</span>
-            </span>
-
-            {matchedItem.badge && (
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#0D1B2A] text-emerald-400 text-xs font-mono font-bold rounded-full border border-emerald-900 shadow-sm">
-                <ShieldCheck className="w-3.5 h-3.5" />
-                <span>{matchedItem.badge}</span>
-              </span>
-            )}
-          </div>
-
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#0D1B2A] tracking-tight mb-4">
-            {matchedItem.title}
-          </h1>
-
-          <p className="text-base sm:text-lg text-gray-600 max-w-3xl leading-relaxed">
-            Architecting production-grade {matchedItem.title.toLowerCase()} systems tailored for high-availability enterprise workloads, rigorous compliance, and seamless cloud integration.
-          </p>
-        </div>
+        <PageHeroCard
+          eyebrow={`${matchedPillar.title} Capability`}
+          eyebrowIcon={<Cpu className="w-3.5 h-3.5" />}
+          badge={matchedItem.badge}
+          badgeIcon={<ShieldCheck className="w-3.5 h-3.5" />}
+          title={matchedItem.title}
+          description={`Architecting production-grade ${matchedItem.title.toLowerCase()} systems tailored for high-availability enterprise workloads, rigorous compliance, and seamless cloud integration.`}
+        />
 
         {/* Grid Content Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Main Content Column */}
           <div className="lg:col-span-2 space-y-6">
             {/* Core Business Benefits Card */}
-            <div className="bg-white border border-gray-200 rounded-2xl p-6 sm:p-8 shadow-sm">
-              <h2 className="text-xl font-bold text-[#0D1B2A] mb-4 flex items-center gap-2">
-                <Layers className="w-5 h-5 text-[#0B5D34]" />
-                <span>Core Business Benefits</span>
-              </h2>
-
+            <SectionHeaderCard
+              title="Core Business Benefits"
+              icon={<Layers />}
+            >
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {defaultBenefits.map((benefit, idx) => (
                   <div
                     key={idx}
-                    className="p-4 bg-gray-50 border border-gray-100 rounded-xl flex items-start gap-3"
+                    className="p-4 bg-slate-50 border border-slate-100 rounded-xl flex items-start gap-3"
                   >
                     <CheckCircle2 className="w-5 h-5 text-[#0B5D34] shrink-0 mt-0.5" />
-                    <span className="text-xs font-semibold text-[#0D1B2A] leading-snug">
+                    <span className="text-xs font-semibold text-slate-900 leading-snug">
                       {benefit}
                     </span>
                   </div>
                 ))}
               </div>
-            </div>
+            </SectionHeaderCard>
 
             {/* Architecture Deliverables Card */}
-            <div className="bg-gradient-to-br from-[#0D1B2A] to-[#152a42] text-white rounded-2xl p-6 sm:p-8 border border-gray-800 shadow-md">
-              <h3 className="text-lg font-bold text-white mb-2 flex items-center gap-2">
-                <Code className="w-5 h-5 text-emerald-400" />
-                <span>Typical Engineering Deliverables</span>
-              </h3>
-              <p className="text-xs text-gray-300 mb-6">
-                Every {matchedItem.title} engagement produces concrete, auditable engineering artifacts:
-              </p>
-
+            <SectionHeaderCard
+              title="Typical Engineering Deliverables"
+              icon={<Code />}
+              variant="dark"
+              headingLevel="h3"
+              subtitle={`Every ${matchedItem.title} engagement produces concrete, auditable engineering artifacts:`}
+            >
               <ul className="space-y-3">
                 {defaultDeliverables.map((deliv, idx) => (
-                  <li key={idx} className="flex items-start gap-3 text-xs text-gray-200">
+                  <li key={idx} className="flex items-start gap-3 text-xs text-slate-200">
                     <span className="w-5 h-5 rounded-full bg-[#0B5D34] text-white font-bold flex items-center justify-center shrink-0 text-[10px]">
                       {idx + 1}
                     </span>
@@ -137,7 +99,7 @@ export function ServiceSubPage() {
                   </li>
                 ))}
               </ul>
-            </div>
+            </SectionHeaderCard>
           </div>
 
           {/* Sidebar Navigation & Scoping CTA */}

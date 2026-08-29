@@ -1,10 +1,11 @@
 import { useParams, Link } from 'react-router';
 import { ABOUT_MEGA_MENU_DATA } from '../components/navigation/AboutMegaMenu';
 import { OfficeLocations } from '../components/sections/OfficeLocations';
+import { BreadcrumbNav } from '../components/common/BreadcrumbNav';
+import { PageHeroCard } from '../components/common/PageHeroCard';
 import {
   ShieldCheck,
   ArrowRight,
-  ChevronRight,
   CheckCircle2,
   Award,
   Building,
@@ -12,12 +13,11 @@ import {
   Users,
   Target,
   Eye,
-  Lock,
-  Newspaper,
   BookOpen,
   Linkedin,
   Mail,
   Github,
+  ChevronRight,
 } from 'lucide-react';
 
 export function AboutSubPage() {
@@ -98,80 +98,45 @@ export function AboutSubPage() {
       date: 'Aug 15, 2026',
       readTime: '7 min read',
       excerpt:
-        'A technical deep-dive into implementing zero-trust network access, continuous identity verification, and telemetry audit trails.',
+        'A comprehensive guide to designing identity-centric, continuous-verification security postures for mission-critical infrastructure.',
     },
     {
-      title: 'Mathematical Modeling in Predictive Analytics',
-      category: 'Data Science',
+      title: 'Stochastic Modeling in Financial Systems',
+      category: 'Mathematical Modeling',
       date: 'Aug 10, 2026',
       readTime: '6 min read',
       excerpt:
-        'How stochastic differential equations and statistical modeling optimize supply chain logistics and industrial risk management.',
+        'Understanding how probabilistic algorithm frameworks optimize risk assessment and portfolio management in algorithmic trading platforms.',
     },
   ];
 
   return (
     <div className="min-h-screen bg-gray-50/50 flex flex-col justify-between">
       <main className="flex-1 max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
-        {/* Breadcrumb Navigation */}
-        <nav aria-label="Breadcrumb" className="mb-6">
-          <ol className="flex items-center gap-2 text-xs font-semibold text-gray-500">
-            <li>
-              <Link to="/" className="hover:text-[#0B5D34] transition-colors">
-                Home
-              </Link>
-            </li>
-            <li>
-              <ChevronRight className="w-3.5 h-3.5 text-gray-400" />
-            </li>
-            <li>
-              <span className="text-gray-600">About</span>
-            </li>
-            <li>
-              <ChevronRight className="w-3.5 h-3.5 text-gray-400" />
-            </li>
-            <li>
-              <span className="text-[#0B5D34] font-bold">{matchedCategory.title}</span>
-            </li>
-            <li>
-              <ChevronRight className="w-3.5 h-3.5 text-gray-400" />
-            </li>
-            <li className="text-[#0D1B2A] font-bold truncate max-w-[200px] sm:max-w-none">
-              {matchedItem.title}
-            </li>
-          </ol>
-        </nav>
+        {/* Dynamic Breadcrumb Navigation */}
+        <BreadcrumbNav
+          items={[
+            { label: 'About' },
+            { label: matchedCategory.title },
+            { label: matchedItem.title },
+          ]}
+        />
 
         {/* Corporate Page Hero / Header Banner */}
-        <div className="bg-white border border-gray-200 rounded-2xl p-6 sm:p-10 shadow-sm mb-8 relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/5 rounded-full blur-3xl -z-10 pointer-events-none" />
-
-          <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
-            <span className="inline-flex items-center gap-2 px-3 py-1 bg-emerald-50 text-[#0B5D34] text-xs font-bold rounded-full border border-emerald-200">
-              <Building className="w-3.5 h-3.5" />
-              <span>{matchedCategory.title}</span>
-            </span>
-
-            {isCacPage && (
-              <span className="inline-flex items-center gap-2 px-3 py-1 bg-[#0D1B2A] text-emerald-400 text-xs font-mono font-bold rounded-full border border-emerald-900 shadow-sm">
-                <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-                <span>CAMA BN: 8545618</span>
-              </span>
-            )}
-          </div>
-
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#0D1B2A] tracking-tight mb-4">
-            {matchedItem.title}
-          </h1>
-
-          <p className="text-base sm:text-lg text-gray-600 max-w-3xl leading-relaxed">
-            {isCacPage
+        <PageHeroCard
+          eyebrow={matchedCategory.title}
+          eyebrowIcon={<Building className="w-3.5 h-3.5" />}
+          badge={isCacPage ? 'CAMA BN: 8545618' : undefined}
+          badgeIcon={<ShieldCheck className="w-3.5 h-3.5" />}
+          title={matchedItem.title}
+          description={
+            isCacPage
               ? 'INFORTECHMATICS HUB is a fully registered legal enterprise under the Federal Republic of Nigeria Companies and Allied Matters Act 2020 (Business Name Registration No. 8545618 | TIN: 33271751-0001), committed to rigorous compliance, governance, and enterprise integrity.'
               : isMissionPage
               ? 'To empower organizations worldwide through innovative software solutions, cutting-edge cybersecurity research, data-driven analytics, and advanced mathematical modeling.'
-              : `Explore ${matchedItem.title} specifications, governance standards, and operational frameworks engineered by INFORTECHMATICS HUB.`}
-          </p>
-        </div>
+              : `Explore ${matchedItem.title} specifications, governance standards, and operational frameworks engineered by INFORTECHMATICS HUB.`
+          }
+        />
 
         {/* Dynamic Route Content Rendering */}
         {isMissionPage ? (

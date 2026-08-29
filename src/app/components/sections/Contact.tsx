@@ -282,13 +282,13 @@ export function Contact() {
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-10">
-          <span className="inline-block px-3.5 py-1 bg-[#0B5D34]/10 text-[#0B5D34] text-xs font-bold uppercase tracking-widest rounded-full mb-3">
+          <span className="inline-block px-3.5 py-1 bg-emerald-50 text-emerald-800 text-xs font-semibold uppercase tracking-wider rounded-full mb-3 border border-emerald-200/60">
             Enterprise Engagement &amp; Consultation
           </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0D1B2A] tracking-tight mb-3">
+          <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
             Contact INFORTECHMATICS HUB
           </h2>
-          <p className="text-base text-[#4A5568] leading-relaxed">
+          <p className="text-base md:text-lg text-slate-600 font-normal leading-relaxed">
             Discuss your system architecture, request an engineering audit, or initiate a de-risked software development sprint.
           </p>
         </div>

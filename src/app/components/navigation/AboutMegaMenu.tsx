@@ -161,7 +161,7 @@ export function AboutMegaMenu({ isOpen, onClose }: AboutMegaMenuProps) {
                   <div key={col.title} className="space-y-2">
                     <div className="flex items-center gap-1.5 pb-1 border-b border-gray-100">
                       {col.icon}
-                      <h5 className="text-xs font-bold uppercase tracking-wider text-[#0B5D34]">
+                      <h5 className="text-[11px] font-bold uppercase tracking-wider text-[#0B5D34]">
                         {col.title}
                       </h5>
                     </div>
@@ -172,11 +172,11 @@ export function AboutMegaMenu({ isOpen, onClose }: AboutMegaMenuProps) {
                           <Link
                             to={item.href}
                             onClick={onClose}
-                            className="group flex items-start justify-between text-[13px] font-medium text-[#0D1B2A] hover:text-[#0B5D34] hover:bg-gray-50 px-1.5 py-1 rounded transition-colors"
+                            className="group flex items-start justify-between text-[12px] font-medium text-[#0D1B2A] hover:text-[#0B5D34] hover:bg-gray-50 px-1 py-1 rounded transition-colors"
                           >
                             <span className="leading-snug">{item.title}</span>
                             {item.badge && (
-                              <span className="text-[10px] bg-emerald-100 text-[#0B5D34] font-bold px-1 rounded ml-1 whitespace-nowrap">
+                              <span className="text-[8px] bg-emerald-100 text-[#0B5D34] font-bold px-1 py-0.5 rounded ml-1 whitespace-nowrap">
                                 {item.badge}
                               </span>
                             )}

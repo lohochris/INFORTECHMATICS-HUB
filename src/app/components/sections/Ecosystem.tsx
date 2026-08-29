@@ -4,9 +4,18 @@ export function Ecosystem() {
   return (
     <section id="architecture" className="bg-white py-20 scroll-mt-20">
       <div className="max-w-[1200px] mx-auto px-8">
-        <h2 className="text-4xl font-bold text-[#0D1B2A] text-center mb-12">
-          System Architecture & Ecosystem
-        </h2>
+        <div className="text-center max-w-3xl mx-auto mb-12">
+          <span className="inline-block px-3.5 py-1 bg-[#0B5D34]/10 text-[#0B5D34] text-xs font-bold uppercase tracking-wider rounded-full mb-3">
+            Subdomain Network Architecture
+          </span>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0D1B2A] tracking-tight mb-4 flex items-center justify-center gap-2">
+            <Globe className="w-7 h-7 text-[#0B5D34]" />
+            <span>System Architecture &amp; Ecosystem</span>
+          </h2>
+          <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
+            Interconnected enterprise platform nodes and dedicated operational subdomains.
+          </p>
+        </div>
         
         <div className="max-w-2xl mx-auto">
           <div className="bg-gradient-to-br from-[#F8FAFC] to-[#F1F5F9] border border-gray-200 rounded-xl p-8 shadow-sm">

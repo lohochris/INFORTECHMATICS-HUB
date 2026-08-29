@@ -64,13 +64,13 @@ export function EngagementModel() {
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="inline-block px-3.5 py-1 bg-[#0B5D34]/10 text-[#0B5D34] text-xs font-bold uppercase tracking-widest rounded-full mb-3">
+          <span className="inline-block px-3.5 py-1 bg-[#0B5D34]/10 text-[#0B5D34] text-xs font-bold uppercase tracking-wider rounded-full mb-3">
             Engagement Methodology
           </span>
-          <h2 className="text-4xl font-extrabold text-[#0D1B2A] tracking-tight mb-4">
-            How We Partner & Deliver Enterprise Systems
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0D1B2A] tracking-tight mb-4">
+            How We Partner &amp; Deliver Enterprise Systems
           </h2>
-          <p className="text-lg text-[#4A5568] leading-relaxed">
+          <p className="text-base sm:text-lg text-[#4A5568] leading-relaxed">
             Our structured 3-phase delivery framework combines applied mathematics with agile software engineering to eliminate technical risk and ensure predictable ROI.
           </p>
         </div>
@@ -123,7 +123,7 @@ export function EngagementModel() {
                   </p>
 
                   <div className="border-t border-gray-100 pt-5 space-y-2.5">
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-[#0D1B2A]">
+                    <h4 className="text-xs font-bold uppercase tracking-wider text-[#0B5D34]">
                       Key Deliverables
                     </h4>
                     {step.deliverables.map((item, idx) => (

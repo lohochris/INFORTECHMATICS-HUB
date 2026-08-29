@@ -1,6 +1,9 @@
 import { useParams, Link } from 'react-router';
 import { TECHNOLOGIES_MEGA_MENU_DATA } from '../components/navigation/TechnologiesMegaMenu';
-import { ChevronRight, CheckCircle2, ArrowRight, Code2, Cpu, Terminal, ShieldCheck } from 'lucide-react';
+import { CheckCircle2, ArrowRight, Code2, Cpu, Terminal, ShieldCheck } from 'lucide-react';
+import { BreadcrumbNav } from '../components/common/BreadcrumbNav';
+import { PageHeroCard } from '../components/common/PageHeroCard';
+import { SectionHeaderCard } from '../components/common/SectionHeaderCard';
 
 export function TechnologySubPage() {
   const { slug = 'python' } = useParams<{ slug: string }>();
@@ -37,97 +40,56 @@ export function TechnologySubPage() {
     <div className="min-h-screen bg-gray-50/50 flex flex-col justify-between">
       <main className="flex-1 max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
         {/* Dynamic Breadcrumb Navigation */}
-        <nav aria-label="Breadcrumb" className="mb-6">
-          <ol className="flex items-center gap-2 text-xs font-semibold text-gray-500">
-            <li>
-              <Link to="/" className="hover:text-[#0B5D34] transition-colors">
-                Home
-              </Link>
-            </li>
-            <li>
-              <ChevronRight className="w-3.5 h-3.5 text-gray-400" />
-            </li>
-            <li>
-              <span className="text-gray-600">Technologies</span>
-            </li>
-            <li>
-              <ChevronRight className="w-3.5 h-3.5 text-gray-400" />
-            </li>
-            <li>
-              <span className="text-[#0B5D34] font-bold">{matchedCategory.title}</span>
-            </li>
-            <li>
-              <ChevronRight className="w-3.5 h-3.5 text-gray-400" />
-            </li>
-            <li className="text-[#0D1B2A] font-bold truncate max-w-[200px] sm:max-w-none">
-              {matchedItem.title}
-            </li>
-          </ol>
-        </nav>
+        <BreadcrumbNav
+          items={[
+            { label: 'Technologies' },
+            { label: matchedCategory.title },
+            { label: matchedItem.title },
+          ]}
+        />
 
         {/* Corporate Technology Hero Banner */}
-        <div className="bg-white border border-gray-200 rounded-2xl p-6 sm:p-10 shadow-sm mb-8 relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/5 rounded-full blur-3xl -z-10 pointer-events-none" />
-
-          <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
-            <span className="inline-flex items-center gap-2 px-3 py-1 bg-emerald-50 text-[#0B5D34] text-xs font-bold rounded-full border border-emerald-200">
-              <Terminal className="w-3.5 h-3.5" />
-              <span>{matchedCategory.title} Competency</span>
-            </span>
-
-            {matchedItem.badge && (
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#0D1B2A] text-emerald-400 text-xs font-mono font-bold rounded-full border border-emerald-900 shadow-sm">
-                <ShieldCheck className="w-3.5 h-3.5" />
-                <span>{matchedItem.badge}</span>
-              </span>
-            )}
-          </div>
-
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#0D1B2A] tracking-tight mb-4">
-            {matchedItem.title}
-          </h1>
-
-          <p className="text-base sm:text-lg text-gray-600 max-w-3xl leading-relaxed">
-            Deploying enterprise-grade {matchedItem.title} capabilities for high-consequence business applications, cloud platforms, and mathematical computing architectures.
-          </p>
-        </div>
+        <PageHeroCard
+          eyebrow={`${matchedCategory.title} Competency`}
+          eyebrowIcon={<Terminal className="w-3.5 h-3.5" />}
+          badge={matchedItem.badge}
+          badgeIcon={<ShieldCheck className="w-3.5 h-3.5" />}
+          title={matchedItem.title}
+          description={`Deploying enterprise-grade ${matchedItem.title} capabilities for high-consequence business applications, cloud platforms, and mathematical computing architectures.`}
+        />
 
         {/* Grid Content Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Main Content Column */}
           <div className="lg:col-span-2 space-y-6">
             {/* Architectural Capabilities Card */}
-            <div className="bg-white border border-gray-200 rounded-2xl p-6 sm:p-8 shadow-sm">
-              <h2 className="text-xl font-bold text-[#0D1B2A] mb-4 flex items-center gap-2">
-                <Cpu className="w-5 h-5 text-[#0B5D34]" />
-                <span>Production Engineering Capabilities</span>
-              </h2>
-
+            <SectionHeaderCard
+              title="Production Engineering Capabilities"
+              icon={<Cpu />}
+            >
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {defaultCapabilities.map((cap, idx) => (
                   <div
                     key={idx}
-                    className="p-4 bg-gray-50 border border-gray-100 rounded-xl flex items-start gap-3"
+                    className="p-4 bg-slate-50 border border-slate-100 rounded-xl flex items-start gap-3"
                   >
                     <CheckCircle2 className="w-5 h-5 text-[#0B5D34] shrink-0 mt-0.5" />
-                    <span className="text-xs font-semibold text-[#0D1B2A] leading-snug">
+                    <span className="text-xs font-semibold text-slate-900 leading-snug">
                       {cap}
                     </span>
                   </div>
                 ))}
               </div>
-            </div>
+            </SectionHeaderCard>
 
             {/* Technical Specifications Matrix Card */}
-            <div className="bg-gradient-to-br from-[#0D1B2A] to-[#152a42] text-white rounded-2xl p-6 sm:p-8 border border-gray-800 shadow-md">
-              <h3 className="text-lg font-bold text-white mb-2 flex items-center gap-2">
-                <Code2 className="w-5 h-5 text-emerald-400" />
-                <span>Ecosystem & Standards Matrix</span>
-              </h3>
-              <p className="text-xs text-gray-300 mb-6">
-                Key architectural standards maintained by INFORTECHMATICS HUB across {matchedItem.title} deployments:
-              </p>
-
+            <SectionHeaderCard
+              title="Ecosystem & Standards Matrix"
+              icon={<Code2 />}
+              variant="dark"
+              headingLevel="h3"
+              subtitle={`Key architectural standards maintained by INFORTECHMATICS HUB across ${matchedItem.title} deployments:`}
+            >
               <div className="flex flex-wrap gap-2 pt-2">
                 {defaultStackTags.map((tag, idx) => (
                   <span
@@ -138,7 +100,7 @@ export function TechnologySubPage() {
                   </span>
                 ))}
               </div>
-            </div>
+            </SectionHeaderCard>
           </div>
 
           {/* Sidebar Navigation & Scoping CTA */}

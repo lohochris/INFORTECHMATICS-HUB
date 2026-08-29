@@ -219,7 +219,7 @@ export function PlatformsArchitectureMegaMenu({ isOpen, onClose }: PlatformsArch
                   <div key={section.title} className="space-y-2">
                     <div className="flex items-center gap-1.5 pb-1 border-b border-gray-100">
                       {section.icon}
-                      <h5 className="text-xs font-bold uppercase tracking-wider text-[#0B5D34]">
+                      <h5 className="text-[11px] font-bold uppercase tracking-wider text-[#0B5D34]">
                         {section.title}
                       </h5>
                     </div>
@@ -236,7 +236,7 @@ export function PlatformsArchitectureMegaMenu({ isOpen, onClose }: PlatformsArch
                               className="group flex flex-col p-1.5 rounded-lg hover:bg-emerald-50/60 border border-transparent hover:border-emerald-100 transition-all"
                             >
                               <div className="flex items-center justify-between">
-                                <span className="text-[13px] font-bold text-[#0D1B2A] group-hover:text-[#0B5D34] flex items-center gap-1.5">
+                                <span className="text-[12px] font-bold text-[#0D1B2A] group-hover:text-[#0B5D34] flex items-center gap-1.5">
                                   {item.icon}
                                   <span>{item.title}</span>
                                 </span>
@@ -250,11 +250,11 @@ export function PlatformsArchitectureMegaMenu({ isOpen, onClose }: PlatformsArch
                             <Link
                               to={item.href}
                               onClick={onClose}
-                              className="group flex items-start justify-between text-[13px] font-medium text-[#0D1B2A] hover:text-[#0B5D34] hover:bg-gray-50 px-1.5 py-1 rounded transition-colors"
+                              className="group flex items-start justify-between text-[12px] font-medium text-[#0D1B2A] hover:text-[#0B5D34] hover:bg-gray-50 px-1 py-1 rounded transition-colors"
                             >
                               <span className="leading-snug">{item.title}</span>
                               {item.badge && (
-                                <span className="text-[9px] bg-emerald-100 text-[#0B5D34] font-bold px-1 py-0.5 rounded ml-1 whitespace-nowrap">
+                                <span className="text-[8px] bg-emerald-100 text-[#0B5D34] font-bold px-1 py-0.5 rounded ml-1 whitespace-nowrap">
                                   {item.badge}
                                 </span>
                               )}

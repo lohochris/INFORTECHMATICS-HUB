@@ -84,13 +84,13 @@ export function Services() {
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="inline-block px-3.5 py-1 bg-[#0B5D34]/10 text-[#0B5D34] text-xs font-bold uppercase tracking-widest rounded-full mb-3">
+          <span className="inline-block px-3.5 py-1 bg-[#0B5D34]/10 text-[#0B5D34] text-xs font-bold uppercase tracking-wider rounded-full mb-3">
             Core Enterprise Pillars
           </span>
-          <h2 className="text-4xl font-extrabold text-[#0D1B2A] tracking-tight mb-4">
-            Engineering Solutions & Services
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0D1B2A] tracking-tight mb-4">
+            Engineering Solutions &amp; Services
           </h2>
-          <p className="text-lg text-[#4A5568] leading-relaxed">
+          <p className="text-base sm:text-lg text-[#4A5568] leading-relaxed">
             Our capabilities are directly mapped to our registered business pillars, delivering quantifiable computational models, cloud systems, and security governance.
           </p>
         </div>
@@ -113,7 +113,7 @@ export function Services() {
                 <div>
                   {/* Pillar Label & Icon */}
                   <div className="flex items-center justify-between mb-6">
-                    <span className="text-xs font-black uppercase tracking-widest text-gray-400 font-mono">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#0B5D34] font-mono">
                       {item.pillar}
                     </span>
                     <div
@@ -154,7 +154,7 @@ export function Services() {
 
                   {/* Key Offerings */}
                   <div className="space-y-2.5 mb-6">
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-[#0D1B2A]">
+                    <h4 className="text-xs font-bold uppercase tracking-wider text-[#0B5D34]">
                       Core Deliverables
                     </h4>
                     {item.offerings.map((offering, idx) => (

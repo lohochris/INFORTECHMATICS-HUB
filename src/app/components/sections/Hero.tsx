@@ -27,18 +27,18 @@ export function Hero() {
           
           {/* Left Column - Enterprise Narrative & Value Proposition (7 Cols) */}
           <div className="lg:col-span-7 space-y-5 sm:space-y-6 w-full min-w-0">
-            <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 bg-[#0B5D34]/10 rounded-full border border-[#0B5D34]/20 max-w-full">
-              <span className="w-2 h-2 rounded-full bg-[#0B5D34] animate-pulse shrink-0" />
-              <span className="text-[11px] sm:text-xs font-bold text-[#0B5D34] tracking-wide uppercase truncate">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200/60 max-w-full">
+              <span className="w-2 h-2 rounded-full bg-emerald-700 animate-pulse shrink-0" />
+              <span className="tracking-wide uppercase truncate">
                 Applied Mathematics &amp; Software Systems
               </span>
             </div>
 
-            <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-[#0D1B2A] leading-[1.15] tracking-tight break-words">
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-slate-900 leading-[1.15] tracking-tight break-words">
               Where Applied Mathematics Meets Enterprise Software
             </h1>
 
-            <p className="text-base sm:text-lg md:text-xl text-[#4A5568] leading-relaxed font-normal max-w-2xl break-words">
+            <p className="text-base md:text-lg text-slate-600 leading-relaxed font-normal max-w-2xl break-words">
               We design, build, and govern resilient digital systems, predictive data engines, and cloud-native architectures for high-consequence industries.
             </p>
 

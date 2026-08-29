@@ -175,13 +175,13 @@ export function Products() {
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="inline-block px-3.5 py-1 bg-[#0B5D34]/10 text-[#0B5D34] text-xs font-bold uppercase tracking-widest rounded-full mb-3">
+          <span className="inline-block px-3.5 py-1 bg-[#0B5D34]/10 text-[#0B5D34] text-xs font-bold uppercase tracking-wider rounded-full mb-3">
             Proprietary Software &amp; Deployed Platforms
           </span>
-          <h2 className="text-4xl font-extrabold text-[#0D1B2A] tracking-tight mb-4">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0D1B2A] tracking-tight mb-4">
             Active Commercial Software Platforms
           </h2>
-          <p className="text-lg text-[#4A5568] leading-relaxed">
+          <p className="text-base sm:text-lg text-[#4A5568] leading-relaxed">
             Turnkey enterprise systems and computational software frameworks deployed live across cybersecurity, privacy protection, clinical operations, and institutional management.
           </p>
         </div>
@@ -238,7 +238,7 @@ export function Products() {
 
                   {/* Capabilities List */}
                   <div className="space-y-2 mb-4 bg-[#F8FAFC] p-3 rounded-xl border border-gray-100">
-                    <h4 className="text-[11px] font-bold uppercase tracking-wider text-[#0D1B2A] flex items-center gap-1">
+                    <h4 className="text-[11px] font-bold uppercase tracking-wider text-[#0B5D34] flex items-center gap-1">
                       <Layers className="w-3 h-3 text-[#0B5D34]" />
                       <span>Capabilities</span>
                     </h4>
